@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f47721">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>GBarbosa • Precificação</title>
+<style>
+:root{--orange:#f47721;--orange2:#ff9b45;--ink:#202124;--muted:#697078;--bg:#f5f6f7;--card:#fff;--line:#e6e8eb;--green:#16834a;--red:#c43b35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);padding-bottom:86px}
+header{background:linear-gradient(135deg,#f47721,#ff9c43);color:white;padding:20px 18px 18px;border-radius:0 0 22px 22px;box-shadow:0 5px 18px #b85a2428}
+.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.sub{opacity:.92;font-size:12px;margin-top:3px}
+main{max-width:760px;margin:0 auto;padding:15px}
+.page{display:none}.page.active{display:block}
+h2{font-size:18px;margin:7px 0 12px}h3{font-size:15px;margin:0 0 9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #17212b08}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:20px;display:block;margin-top:4px}
+label{font-size:12px;color:#50565d;display:block;margin:10px 0 5px;font-weight:650}
+input,select{width:100%;padding:12px;border:1px solid #d8dce0;border-radius:11px;font:inherit;background:#fff;color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:2px solid #f4772140;border-color:var(--orange)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--orange);color:#fff;font-weight:750;font-size:14px;cursor:pointer;min-height:44px}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.full{width:100%;margin-top:12px}
+.result{background:#fff6ef;border:1px solid #ffd5b6;border-radius:14px;padding:14px;margin-top:13px}.result .price{font-size:30px;font-weight:850;color:#b94d0a}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.resultgrid div{background:#fff;border-radius:10px;padding:10px}.resultgrid small{display:block;color:var(--muted);font-size:11px}.resultgrid b{font-size:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:10}.tab{border:0;background:none;color:#6a7077;font-size:10px;font-weight:700;padding:7px 2px}.tab span{display:block;font-size:19px;margin-bottom:2px}.tab.active{color:var(--orange)}
+.search{margin-bottom:9px}.category-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 10px;scrollbar-width:thin}.category-chip{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#555;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}.category-chip.active{background:#fff0e5;color:#a94a0a;border-color:#f7b17e}.form-actions{display:flex;gap:8px}.form-actions .btn{flex:1}.product{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.product:last-child{border:0}.product b{font-size:14px}.product small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.product .right{text-align:right;white-space:nowrap}.product .right strong{display:block;font-size:14px}.product button{font-size:11px;border:0;background:#fff0e5;color:#a94a0a;border-radius:8px;padding:7px 9px;margin-top:4px}
+.muted{color:var(--muted);font-size:12px;line-height:1.45}.pill{display:inline-block;background:#fff0e5;color:#a94a0a;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:750}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions .btn{flex:1}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:600px){main{padding:22px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">🟠 GBARBOSA</div><div class="sub">MERCEARIA • PRECIFICAÇÃO INTELIGENTE</div></header>
+<main>
+<section id="home" class="page active">
+  <h2>Visão geral</h2>
+  <div class="stats">
+    <div class="stat"><small>Produtos cadastrados</small><strong id="countProducts">0</strong></div>
+    <div class="stat"><small>Categorias</small><strong id="countCats">0</strong></div>
+    <div class="stat"><small>Taxa média</small><strong id="feeHome">1,74%</strong></div>
+    <div class="stat"><small>Despesas atuais</small><strong id="fixedHome">R$ 330</strong></div>
+  </div>
+  <div class="card">
+    <h3>Começar a precificar</h3>
+    <p class="muted">Informe o custo de compra e o multiplicador da categoria. O aplicativo calcula o preço sugerido e o lucro depois da taxa média da maquininha.</p>
+    <button class="btn full" onclick="go('calc')">＋ Calcular um preço</button>
+  </div>
+  <div class="card">
+    <h3>Regras que vieram da sua planilha</h3>
+    <p class="muted" id="ruleSummary"></p>
+    <div class="pill">Despesas fixas não são rateadas por unidade</div>
+  </div>
+  <div class="card">
+    <h3>Resumo do mês</h3>
+    <p class="muted">Preencha quanto sobrou das vendas depois de pagar mercadorias e taxas. O resultado desconta as despesas fixas.</p>
+    <button class="btn secondary full" onclick="go('monthly')">Abrir resumo mensal</button>
+  </div>
+</section>
+
+<section id="calc" class="page">
+  <h2>Calculadora de preço</h2>
+  <div class="card">
+    <label>Produto</label><input id="calcName" placeholder="Ex.: Óleo de soja">
+    <div class="row">
+      <div><label>Categoria</label><select id="calcCat"></select></div>
+      <div><label>Custo de compra (R$)</label><input id="calcCost" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"><small class="muted">Digite só os números: 649 aparece como 6,49.</small></div>
+    </div>
+    <div class="row">
+      <div><label>Multiplicador</label><input id="calcMult" type="number" min="0" step="0.01" value="1.25"></div>
+      <div><label>Preço praticado (R$) — opcional</label><input id="calcPrice" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"></div>
+    </div>
+    <button class="btn full" onclick="calculate()">Calcular agora</button>
+    <div id="calcResult"></div>
+    <button class="btn secondary full" id="saveCalc" style="display:none" onclick="saveCalcProduct()">Salvar nos meus produtos</button>
+  </div>
+  <div class="card">
+    <h3>Entenda o cálculo</h3>
+    <p class="muted">Preço sugerido = custo × multiplicador. Lucro após taxa = preço praticado − custo − taxa média estimada sobre a venda. Custo zero é permitido para bonificações gratuitas.</p>
+  </div>
+</section>
+
+<section id="products" class="page">
+  <h2>Produtos por categoria</h2>
+  <p class="muted">Escolha uma categoria para ver somente os produtos daquele grupo.</p>
+  <div id="categoryTabs" class="category-tabs"></div>
+  <input class="search" id="searchProducts" placeholder="Buscar em todos os produtos..." oninput="renderProducts()">
+  <div class="row" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
+    <button class="btn secondary" onclick="newProduct()">＋ Novo produto</button>
+    <button class="btn secondary" onclick="addCategory()">＋ Nova categoria</button>
+  </div>
+  <div id="productCount" class="muted"></div>
+  <div id="productList" class="card"></div>
+  <div id="productEditor" class="card" style="display:none">
+    <h3 id="editorTitle">Cadastrar produto</h3>
+    <label>Tipo de cadastro</label><select id="editType"><option value="Produto">Produto</option><option value="Serviço">Serviço</option></select>
+    <label>Nome do produto ou serviço</label><input id="editName" placeholder="Ex.: Refrigerante ou entrega">
+    <label>Categoria</label><select id="editCategory"></select>
+    <div class="row">
+      <div><label>Custo de compra (R$)</label><input id="editCost" class="money-input" type="text" inputmode="numeric" placeholder="0,00"></div>
+      <div><label>Multiplicador</label><input id="editMult" type="number" min="0.01" step="0.01" value="1.25"></div>
+    </div>
+    <label>Preço de venda (R$) — opcional</label><input id="editPrice" class="money-input" type="text" inputmode="numeric" placeholder="Custo zero? Informe o preço manualmente (ex.: 500 = R$ 5,00)">
+    <p class="muted">Digite somente os números nos campos de dinheiro. Exemplo: 649 vira R$ 6,49.</p>
+    <div class="form-actions"><button class="btn" onclick="saveProductForm()">Salvar produto</button><button class="btn secondary" onclick="closeProductForm()">Cancelar</button></div>
+    <button id="deleteProductBtn" class="btn danger full" style="display:none" onclick="deleteCurrentProduct()">Excluir produto</button>
+  </div>
+</section>
+
+<section id="monthly" class="page">
+  <h2>Resumo mensal</h2>
+  <div class="card">
+    <label>Faturamento bruto do mês (R$)</label><input id="monthlyRevenue" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00">
+    <label>Sobra total após custo das mercadorias e taxas (R$)</label><input id="monthlyLeft" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00">
+    <div class="row">
+      <div><label>Despesas atuais (R$)</label><input id="fixedNow" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"></div>
+      <div><label>Despesas futuras (R$)</label><input id="fixedFuture" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"></div>
+    </div>
+    <button class="btn full" onclick="saveMonthly()">Salvar e calcular</button>
+    <div id="monthlyResult"></div>
+  </div>
+  <p class="muted">Atenção: faturamento não é lucro. O campo “sobra total” deve representar o que restou depois de pagar as mercadorias e as taxas das vendas. As despesas fixas são descontadas somente aqui, no resultado mensal.</p>
+</section>
+
+<section id="settings" class="page">
+  <h2>Configurações</h2>
+  <div class="card">
+    <h3>Taxas da maquininha</h3>
+    <div class="row"><div><label>Crédito (%)</label><input id="credit" type="number" step="0.01"></div><div><label>Débito (%)</label><input id="debit" type="number" step="0.01"></div></div>
+    <div class="row"><div><label>Vendas no cartão (%)</label><input id="cardShare" type="number" step="1"></div><div><label>Crédito dentro do cartão (%)</label><input id="creditShare" type="number" step="1"></div></div>
+    <label>Taxa Pix/dinheiro (%)</label><input id="pixFee" type="number" step="0.01">
+    <hr>
+    <h3>Despesas fixas</h3>
+    <div class="row"><div><label>Cenário atual (R$)</label><input id="setFixedNow" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"></div><div><label>Cenário futuro (R$)</label><input id="setFixedFuture" class="money-input" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00"></div></div>
+    <button class="btn full" onclick="saveSettings()">Salvar configurações</button>
+    <div id="settingsFeedback" class="muted"></div>
+  </div>
+  <div class="card">
+    <h3>Backup dos dados</h3>
+    <p class="muted">Exporte uma cópia dos seus produtos e configurações para guardar ou transferir para outro aparelho.</p>
+    <div class="actions"><button class="btn secondary" onclick="exportData()">Exportar backup</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Importar backup</button></div>
+    <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)">
+    <p class="muted">Os dados ficam salvos neste aparelho e neste navegador. Faça backups periódicos para não perder seus cadastros se limpar os dados do navegador ou trocar de celular.</p>
+  </div>
+</section>
+</main>
+<nav class="tabs">
+<button class="tab active" data-page="home" onclick="go('home')"><span>⌂</span>Início</button>
+<button class="tab" data-page="calc" onclick="go('calc')"><span>％</span>Calcular</button>
+<button class="tab" data-page="products" onclick="go('products')"><span>▤</span>Produtos</button>
+<button class="tab" data-page="settings" onclick="go('settings')"><span>⚙</span>Ajustes</button>
+</nav>
+<script>
+const initial = {"categories": ["Mercearia básica", "Café, leite e derivados", "Massas e acompanhamentos", "Enlatados, conservas e molhos", "Biscoitos e snacks", "Doces e bomboniere", "Bebidas", "Limpeza", "Higiene pessoal", "Descartáveis e utilidades", "Pet", "Complementares"], "products": [{"id": "1", "name": "Arroz 1 kg", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "2", "name": "Arroz 5 kg", "category": "Mercearia básica", "cost": null, "mult": 1.18, "price": null}, {"id": "3", "name": "Feijão carioca", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "4", "name": "Feijão preto", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "5", "name": "Óleo de soja", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "6", "name": "Açúcar cristal", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "7", "name": "Açúcar refinado", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "8", "name": "Sal refinado", "category": "Mercearia básica", "cost": null, "mult": 1.25, "price": null}, {"id": "9", "name": "Farinha de mandioca", "category": "Mercearia básica", "cost": null, "mult": 1.25, "price": null}, {"id": "10", "name": "Farinha de trigo", "category": "Mercearia básica", "cost": null, "mult": 1.2, "price": null}, {"id": "11", "name": "Fubá", "category": "Mercearia básica", "cost": null, "mult": 1.25, "price": null}, {"id": "12", "name": "Flocão de milho", "category": "Mercearia básica", "cost": null, "mult": 1.25, "price": null}, {"id": "13", "name": "Milho para pipoca", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "14", "name": "Canjica", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "15", "name": "Amido de milho", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "16", "name": "Polvilho", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "17", "name": "Aveia", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "18", "name": "Tapioca", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "19", "name": "Colorau", "category": "Mercearia básica", "cost": null, "mult": 1.35, "price": null}, {"id": "20", "name": "Milho para mungunzá", "category": "Mercearia básica", "cost": null, "mult": 1.3, "price": null}, {"id": "21", "name": "Café 250 g", "category": "Café, leite e derivados", "cost": null, "mult": 1.22, "price": null}, {"id": "22", "name": "Café 500 g", "category": "Café, leite e derivados", "cost": null, "mult": 1.2, "price": null}, {"id": "23", "name": "Leite integral 1 L", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "24", "name": "Leite em pó", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "25", "name": "Achocolatado", "category": "Café, leite e derivados", "cost": null, "mult": 1.3, "price": null}, {"id": "26", "name": "Leite condensado", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "27", "name": "Creme de leite", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "28", "name": "Mistura láctea", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "29", "name": "Iogurte", "category": "Café, leite e derivados", "cost": null, "mult": 1.3, "price": null}, {"id": "30", "name": "Bebida láctea", "category": "Café, leite e derivados", "cost": null, "mult": 1.3, "price": null}, {"id": "31", "name": "Manteiga", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "32", "name": "Margarina", "category": "Café, leite e derivados", "cost": null, "mult": 1.25, "price": null}, {"id": "33", "name": "Requeijão", "category": "Café, leite e derivados", "cost": null, "mult": 1.3, "price": null}, {"id": "34", "name": "Queijo ralado", "category": "Café, leite e derivados", "cost": null, "mult": 1.3, "price": null}, {"id": "35", "name": "Macarrão espaguete", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.25, "price": null}, {"id": "36", "name": "Macarrão parafuso", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.25, "price": null}, {"id": "37", "name": "Macarrão instantâneo", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.25, "price": null}, {"id": "38", "name": "Massa para lasanha", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "39", "name": "Massa de sopa", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.25, "price": null}, {"id": "40", "name": "Massa de pastel", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "41", "name": "Massa de bolo", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "42", "name": "Mistura para panqueca", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "43", "name": "Farofa pronta", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "44", "name": "Purê instantâneo", "category": "Massas e acompanhamentos", "cost": null, "mult": 1.3, "price": null}, {"id": "45", "name": "Sardinha", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "46", "name": "Atum", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "47", "name": "Milho verde", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "48", "name": "Ervilha", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "49", "name": "Seleta de legumes", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "50", "name": "Azeitona", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.35, "price": null}, {"id": "51", "name": "Extrato de tomate", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "52", "name": "Molho de tomate", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "53", "name": "Ketchup", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.35, "price": null}, {"id": "54", "name": "Mostarda", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.35, "price": null}, {"id": "55", "name": "Maionese", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "56", "name": "Molho de pimenta", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.4, "price": null}, {"id": "57", "name": "Vinagre", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.3, "price": null}, {"id": "58", "name": "Azeite", "category": "Enlatados, conservas e molhos", "cost": null, "mult": 1.25, "price": null}, {"id": "59", "name": "Cream cracker", "category": "Biscoitos e snacks", "cost": null, "mult": 1.35, "price": null}, {"id": "60", "name": "Água e sal", "category": "Biscoitos e snacks", "cost": null, "mult": 1.35, "price": null}, {"id": "61", "name": "Biscoito maisena", "category": "Biscoitos e snacks", "cost": null, "mult": 1.35, "price": null}, {"id": "62", "name": "Biscoito recheado", "category": "Biscoitos e snacks", "cost": null, "mult": 1.4, "price": null}, {"id": "63", "name": "Biscoito amanteigado", "category": "Biscoitos e snacks", "cost": null, "mult": 1.4, "price": null}, {"id": "64", "name": "Wafer", "category": "Biscoitos e snacks", "cost": null, "mult": 1.4, "price": null}, {"id": "65", "name": "Rosquinha", "category": "Biscoitos e snacks", "cost": null, "mult": 1.4, "price": null}, {"id": "66", "name": "Biscoito de polvilho", "category": "Biscoitos e snacks", "cost": null, "mult": 1.4, "price": null}, {"id": "67", "name": "Salgadinho de pacote", "category": "Biscoitos e snacks", "cost": null, "mult": 1.55, "price": null}, {"id": "68", "name": "Pipoca pronta", "category": "Biscoitos e snacks", "cost": null, "mult": 1.55, "price": null}, {"id": "69", "name": "Amendoim", "category": "Biscoitos e snacks", "cost": null, "mult": 1.45, "price": null}, {"id": "70", "name": "Batata chips", "category": "Biscoitos e snacks", "cost": null, "mult": 1.5, "price": null}, {"id": "71", "name": "Bala individual", "category": "Doces e bomboniere", "cost": null, "mult": 1.7, "price": null}, {"id": "72", "name": "Pirulito", "category": "Doces e bomboniere", "cost": null, "mult": 1.7, "price": null}, {"id": "73", "name": "Chiclete", "category": "Doces e bomboniere", "cost": null, "mult": 1.7, "price": null}, {"id": "74", "name": "Paçoca", "category": "Doces e bomboniere", "cost": null, "mult": 1.6, "price": null}, {"id": "75", "name": "Pé de moleque", "category": "Doces e bomboniere", "cost": null, "mult": 1.6, "price": null}, {"id": "76", "name": "Chocolate pequeno", "category": "Doces e bomboniere", "cost": null, "mult": 1.5, "price": null}, {"id": "77", "name": "Bombom", "category": "Doces e bomboniere", "cost": null, "mult": 1.5, "price": null}, {"id": "78", "name": "Doce de leite", "category": "Doces e bomboniere", "cost": null, "mult": 1.4, "price": null}, {"id": "79", "name": "Goiabada", "category": "Doces e bomboniere", "cost": null, "mult": 1.35, "price": null}, {"id": "80", "name": "Gelatina", "category": "Doces e bomboniere", "cost": null, "mult": 1.4, "price": null}, {"id": "81", "name": "Pudim em pó", "category": "Doces e bomboniere", "cost": null, "mult": 1.4, "price": null}, {"id": "82", "name": "Água mineral 500 ml", "category": "Bebidas", "cost": null, "mult": 1.3, "price": null}, {"id": "83", "name": "Água mineral 1,5 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "84", "name": "Suco de caixinha", "category": "Bebidas", "cost": null, "mult": 1.3, "price": null}, {"id": "85", "name": "Refresco em pó", "category": "Bebidas", "cost": null, "mult": 1.4, "price": null}, {"id": "86", "name": "Energético", "category": "Bebidas", "cost": null, "mult": 1.3, "price": null}, {"id": "87", "name": "Cerveja lata", "category": "Bebidas", "cost": null, "mult": 1.22, "price": null}, {"id": "88", "name": "Cerveja garrafa", "category": "Bebidas", "cost": null, "mult": 1.22, "price": null}, {"id": "89", "name": "Gelo", "category": "Bebidas", "cost": null, "mult": 1.35, "price": null}, {"id": "90", "name": "Coca-Cola 2 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "91", "name": "Fanta 2 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "92", "name": "Sprite 2 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "93", "name": "Guaraná 2 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "94", "name": "Refrigerante regional 2 L", "category": "Bebidas", "cost": null, "mult": 1.25, "price": null}, {"id": "95", "name": "Refrigerante lata", "category": "Bebidas", "cost": null, "mult": 1.3, "price": null}, {"id": "96", "name": "Refrigerante 600 ml", "category": "Bebidas", "cost": null, "mult": 1.3, "price": null}, {"id": "97", "name": "Refrigerante 250 ml", "category": "Bebidas", "cost": null, "mult": 1.35, "price": null}, {"id": "98", "name": "Água sanitária", "category": "Limpeza", "cost": null, "mult": 1.25, "price": null}, {"id": "99", "name": "Detergente", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "100", "name": "Sabão em barra", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "101", "name": "Sabão em pó", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "102", "name": "Amaciante", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "103", "name": "Desinfetante", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "104", "name": "Limpador multiuso", "category": "Limpeza", "cost": null, "mult": 1.35, "price": null}, {"id": "105", "name": "Álcool doméstico", "category": "Limpeza", "cost": null, "mult": 1.25, "price": null}, {"id": "106", "name": "Esponja de aço", "category": "Limpeza", "cost": null, "mult": 1.35, "price": null}, {"id": "107", "name": "Esponja de louça", "category": "Limpeza", "cost": null, "mult": 1.4, "price": null}, {"id": "108", "name": "Saco de lixo", "category": "Limpeza", "cost": null, "mult": 1.4, "price": null}, {"id": "109", "name": "Limpa-piso", "category": "Limpeza", "cost": null, "mult": 1.35, "price": null}, {"id": "110", "name": "Desengordurante", "category": "Limpeza", "cost": null, "mult": 1.35, "price": null}, {"id": "111", "name": "Sabão líquido", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "112", "name": "Inseticida", "category": "Limpeza", "cost": null, "mult": 1.3, "price": null}, {"id": "113", "name": "Sabonete", "category": "Higiene pessoal", "cost": null, "mult": 1.35, "price": null}, {"id": "114", "name": "Creme dental", "category": "Higiene pessoal", "cost": null, "mult": 1.3, "price": null}, {"id": "115", "name": "Escova dental", "category": "Higiene pessoal", "cost": null, "mult": 1.4, "price": null}, {"id": "116", "name": "Papel higiênico", "category": "Higiene pessoal", "cost": null, "mult": 1.25, "price": null}, {"id": "117", "name": "Shampoo", "category": "Higiene pessoal", "cost": null, "mult": 1.35, "price": null}, {"id": "118", "name": "Condicionador", "category": "Higiene pessoal", "cost": null, "mult": 1.35, "price": null}, {"id": "119", "name": "Desodorante", "category": "Higiene pessoal", "cost": null, "mult": 1.3, "price": null}, {"id": "120", "name": "Aparelho de barbear", "category": "Higiene pessoal", "cost": null, "mult": 1.4, "price": null}, {"id": "121", "name": "Absorvente", "category": "Higiene pessoal", "cost": null, "mult": 1.3, "price": null}, {"id": "122", "name": "Hastes flexíveis", "category": "Higiene pessoal", "cost": null, "mult": 1.4, "price": null}, {"id": "123", "name": "Algodão", "category": "Higiene pessoal", "cost": null, "mult": 1.4, "price": null}, {"id": "124", "name": "Fio dental", "category": "Higiene pessoal", "cost": null, "mult": 1.4, "price": null}, {"id": "125", "name": "Copo descartável", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "126", "name": "Prato descartável", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "127", "name": "Garfo descartável", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "128", "name": "Colher descartável", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "129", "name": "Guardanapo", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.35, "price": null}, {"id": "130", "name": "Papel toalha", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.35, "price": null}, {"id": "131", "name": "Papel alumínio", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.35, "price": null}, {"id": "132", "name": "Filme PVC", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.35, "price": null}, {"id": "133", "name": "Fósforo", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "134", "name": "Isqueiro", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "135", "name": "Pilhas", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.35, "price": null}, {"id": "136", "name": "Velas", "category": "Descartáveis e utilidades", "cost": null, "mult": 1.4, "price": null}, {"id": "137", "name": "Ração para cachorro", "category": "Pet", "cost": null, "mult": 1.3, "price": null}, {"id": "138", "name": "Ração para gato", "category": "Pet", "cost": null, "mult": 1.3, "price": null}, {"id": "139", "name": "Sachê para gato", "category": "Pet", "cost": null, "mult": 1.35, "price": null}, {"id": "140", "name": "Petiscos", "category": "Pet", "cost": null, "mult": 1.4, "price": null}, {"id": "141", "name": "Areia sanitária", "category": "Pet", "cost": null, "mult": 1.3, "price": null}, {"id": "142", "name": "Ovos", "category": "Complementares", "cost": null, "mult": 1.2, "price": null}, {"id": "143", "name": "Pão industrializado", "category": "Complementares", "cost": null, "mult": 1.25, "price": null}, {"id": "144", "name": "Torradas", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "145", "name": "Coco ralado", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "146", "name": "Leite de coco", "category": "Complementares", "cost": null, "mult": 1.3, "price": null}, {"id": "147", "name": "Fermento químico", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "148", "name": "Fermento biológico", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "149", "name": "Essência de baunilha", "category": "Complementares", "cost": null, "mult": 1.4, "price": null}, {"id": "150", "name": "Mistura para sobremesa", "category": "Complementares", "cost": null, "mult": 1.4, "price": null}, {"id": "151", "name": "Tempero pronto", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "152", "name": "Caldo em tablete", "category": "Complementares", "cost": null, "mult": 1.35, "price": null}, {"id": "153", "name": "Pimenta-do-reino", "category": "Complementares", "cost": null, "mult": 1.4, "price": null}, {"id": "154", "name": "Orégano", "category": "Complementares", "cost": null, "mult": 1.4, "price": null}], "settings": {"credit": 0.0498, "debit": 0.0199, "creditShare": 0.5, "cardShare": 0.5, "pixFee": 0.0, "fixedNow": 330.0, "fixedFuture": 480.0, "monthlyRevenue": 2975.0, "avgFee": 0.017425}};
+const KEY='gbarbosa_precificacao_v1';
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!state || !state.products){state={...initial,monthlyLeft:null};}
+if(!Array.isArray(state.categories))state.categories=[...initial.categories];
+let selectedCategory='';let editingProductId=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function roundMoney(n){return Math.round((Number(n)+Number.EPSILON)*100)/100}
+function productPrice(p){if(p.price!=null)return Number(p.price);if(p.cost!=null&&Number(p.cost)>0)return roundMoney(Number(p.cost)*Number(p.mult||1));return null}
+// Campos monetários: digitar 649 vira 6,49 automaticamente.
+function moneyDigitsToValue(raw){const digits=String(raw??'').replace(/\D/g,'');return digits===''?'':(Number(digits)/100).toFixed(2)}
+function moneyFieldValue(id){const el=document.getElementById(id);if(!el)return 0;const v=el.value.trim();if(v==='')return 0;return Number(v.replace(/\./g,'').replace(',','.'))}
+function setupMoneyFields(){document.querySelectorAll('.money-input').forEach(el=>{if(el.dataset.moneyReady)return;el.dataset.moneyReady='1';el.addEventListener('input',()=>{const digits=el.value.replace(/\D/g,'');el.value=digits===''?'':(Number(digits)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});});});}
+const pct=n=>((Number(n)||0)*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+function avgFee(s=state.settings){return ((s.credit*s.creditShare)+(s.debit*(1-s.creditShare)))*s.cardShare+s.pixFee*(1-s.cardShare)}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='products')renderProducts();if(page==='settings')loadSettings();window.scrollTo(0,0)}
+function init(){
+ setupMoneyFields();
+ document.getElementById('calcCat').innerHTML=state.categories.map(c=>`<option>${esc(c)}</option>`).join('');
+ document.getElementById('calcCat').addEventListener('change',()=>{const p=state.products.find(x=>x.category===document.getElementById('calcCat').value);if(p)document.getElementById('calcMult').value=p.mult});
+ const s=state.settings;document.getElementById('countProducts').textContent=state.products.length;document.getElementById('countCats').textContent=state.categories.length;document.getElementById('feeHome').textContent=pct(avgFee());document.getElementById('fixedHome').textContent=money(s.fixedNow);
+ document.getElementById('ruleSummary').textContent=`Taxa crédito ${pct(s.credit)}, débito ${pct(s.debit)}, estimativa de ${Math.round(s.cardShare*100)}% das vendas no cartão e ${Math.round((1-s.cardShare)*100)}% em Pix/dinheiro. Taxa média ponderada atual: ${pct(avgFee())}. Despesas fixas: ${money(s.fixedNow)} hoje e ${money(s.fixedFuture)} no cenário futuro.`;
+ document.getElementById('monthlyRevenue').value=s.monthlyRevenue||2975;document.getElementById('monthlyLeft').value=state.monthlyLeft??'';
+ document.getElementById('fixedNow').value=s.fixedNow;document.getElementById('fixedFuture').value=s.fixedFuture;
+ renderProducts();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calculate(){
+ const cost=moneyFieldValue('calcCost'),mult=Number(document.getElementById('calcMult').value),custom=document.getElementById('calcPrice').value;
+ if(document.getElementById('calcCost').value===''||!Number.isFinite(cost)||cost<0||!Number.isFinite(mult)||mult<=0){alert('Informe um custo válido (pode ser R$ 0,00) e um multiplicador maior que zero.');return}
+ if(cost===0&&custom.trim()===''){alert('Este produto tem custo zero (bonificação). Informe manualmente o preço de venda, por exemplo R$ 5,00.');return}
+ const suggested=cost*mult,price=custom===''?suggested:moneyFieldValue('calcPrice'),fee=avgFee(),feeValue=price*fee,profit=price-cost-feeValue,margin=price?profit/price:0;
+ window.lastCalc={name:document.getElementById('calcName').value.trim(),category:document.getElementById('calcCat').value,cost,mult,suggested,price,fee,profit,margin};
+ document.getElementById('calcResult').innerHTML=`<div class="result"><small>PREÇO SUGERIDO</small><div class="price">${money(suggested)}</div><div class="resultgrid"><div><small>Preço usado no cálculo</small><b>${money(price)}</b></div><div><small>Taxa estimada</small><b>${money(feeValue)} (${pct(fee)})</b></div><div><small>Lucro após custo e taxa</small><b style="color:${profit>=0?'#16834a':'#c43b35'}">${money(profit)}</b></div><div><small>Margem após taxa</small><b>${pct(margin)}</b></div></div><p class="muted">Este lucro ainda não desconta despesas fixas, impostos, perdas ou outros custos.</p></div>`;
+ document.getElementById('saveCalc').style.display='block';
+}
+function saveCalcProduct(){
+ const x=window.lastCalc;if(!x)return;
+ const name=x.name||prompt('Nome do produto:');if(!name)return;
+ state.products.push({id:String(Date.now()),name,category:x.category,cost:x.cost,mult:x.mult,price:x.price});
+ persist();init();alert('Produto salvo!');go('products');
+}
+function productFamily(name){
+ const words=String(name||'').trim().replace(/\s+/g,' ').split(' ');
+ if(!words.length||!words[0])return 'Outros';
+ const generic=['café','cafe','leite','salgadinho','salgadinhos','refrigerante','biscoito','biscoitos','suco','água','agua','arroz','feijão','feijao','macarrão','macarrao','farinha','óleo','oleo','detergente','sabão','sabao','papel','ração','racao'];
+ const first=words[0].toLocaleLowerCase('pt-BR');
+ // Quando o nome começa pelo tipo do produto, usa a palavra seguinte como marca/família.
+ const start=generic.includes(first)&&words.length>1?1:0;
+ const base=words.slice(start).find(w=>!/^\d+(?:[,.]\d+)?(?:ml|l|g|kg|gr)?$/i.test(w)&&! /^(ml|l|g|kg|gr|litro|litros|gramas|un|unidade|unidades)$/i.test(w))||words[0];
+ return base.replace(/[,:;]+$/,'');
+}
+function renderProducts(){
+ const q=(document.getElementById('searchProducts').value||'').trim().toLocaleLowerCase('pt-BR');
+ if(!selectedCategory || !state.categories.includes(selectedCategory))selectedCategory=state.categories[0]||'';
+ document.getElementById('categoryTabs').innerHTML=state.categories.map(c=>`<button class="category-chip ${!q&&c===selectedCategory?'active':''}" onclick="selectCategory('${esc(c).replace(/'/g,"&#39;")}')">${esc(c)}</button>`).join('');
+ // Com a busca preenchida, pesquisa em todas as categorias; sem busca, respeita a categoria selecionada.
+ const list=state.products.filter(p=>(q||!selectedCategory||p.category===selectedCategory)&&String(p.name||'').toLocaleLowerCase('pt-BR').includes(q)).sort((a,b)=>productFamily(a.name).localeCompare(productFamily(b.name),'pt-BR',{sensitivity:'base'})||a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base',numeric:true}));
+ document.getElementById('productCount').textContent=q?`${list.length} resultado(s) encontrados em todas as categorias`:`${list.length} produto(s) em ${selectedCategory||'todas as categorias'}`;
+ if(!list.length){document.getElementById('productList').innerHTML='<p class="muted">Nenhum produto encontrado. Confira o nome digitado.</p>';return;}
+ const groups=new Map();list.forEach(p=>{const key=productFamily(p.name);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p)});
+ const html=[];for(const [family,items] of groups){if(items.length>1)html.push(`<div style="padding:10px 0 5px;border-bottom:1px solid var(--line);color:#a94a0a;font-size:13px;font-weight:800">${esc(family)}</div>`);for(const p of items){html.push(`<div class="product"><div style="min-width:0"><b>${esc(p.name)}</b><small>${q?esc(p.category)+' • ':''}${esc(p.type||'Produto')} • Custo: ${p.cost===null||p.cost===undefined?'não informado':money(p.cost)} • Multiplicador: ${Number(p.mult||1).toFixed(2).replace('.',',')}</small></div><div class="right"><strong>${productPrice(p)==null?'Informe o custo para calcular':money(productPrice(p))}</strong><button onclick="editProduct('${String(p.id).replace(/'/g,'')}')">Editar</button></div></div>`);}}
+ document.getElementById('productList').innerHTML=html.join('');
+}
+function selectCategory(category){selectedCategory=category;closeProductForm();renderProducts()}
+function newProduct(){editProduct(null)}
+function editProduct(id){
+ const p=id?state.products.find(x=>String(x.id)===String(id)):null;editingProductId=p?String(p.id):null;
+ document.getElementById('editorTitle').textContent=p?'Editar produto':'Cadastrar produto';
+ document.getElementById('editName').value=p?.name||'';
+ document.getElementById('editType').value=p?.type||'Produto';
+ document.getElementById('editCategory').innerHTML=state.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ document.getElementById('editCategory').value=p?.category||selectedCategory||state.categories[0]||'';
+ document.getElementById('editCost').value=p?.cost==null?'':Number(p.cost).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('editMult').value=p?.mult??1.25;
+ const currentPrice=p?.price==null?(p?.cost==null||Number(p.cost)===0?null:roundMoney(Number(p.cost)*Number(p.mult||1))):Number(p.price);
+ document.getElementById('editPrice').value=currentPrice==null?'':currentPrice.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('deleteProductBtn').style.display=p?'block':'none';
+ document.getElementById('productEditor').style.display='block';setupMoneyFields();document.getElementById('productEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeProductForm(){document.getElementById('productEditor').style.display='none';editingProductId=null}
+function saveProductForm(){
+ const name=document.getElementById('editName').value.trim(),category=document.getElementById('editCategory').value,type=document.getElementById('editType').value;
+ const costRaw=document.getElementById('editCost').value.trim(),cost=costRaw===''?null:moneyFieldValue('editCost');
+ const mult=Number(document.getElementById('editMult').value),priceRaw=document.getElementById('editPrice').value.trim(),price=priceRaw===''?null:moneyFieldValue('editPrice');
+ if(!name){alert('Informe o nome do produto.');return}
+ if(!category){alert('Escolha uma categoria.');return}
+ if(cost!==null&&(!Number.isFinite(cost)||cost<0)){alert('Confira o custo de compra.');return}
+ if(!Number.isFinite(mult)||mult<=0){alert('Informe um multiplicador maior que zero.');return}
+ if(price!==null&&(!Number.isFinite(price)||price<0)){alert('Confira o preço de venda.');return}
+ if(cost===0&&price===null){alert('Produto bonificado com custo zero: informe o preço de venda manualmente. Exemplo: digite 500 para R$ 5,00.');return}
+ const finalPrice=price===null&&cost!==null?roundMoney(cost*mult):price;
+ const data={name,category,type,cost,mult,price:finalPrice};
+ if(editingProductId){const p=state.products.find(x=>String(x.id)===editingProductId);if(p)Object.assign(p,data)}
+ else state.products.push({id:String(Date.now()),...data});
+ selectedCategory=category;persist();closeProductForm();init();go('products');alert('Produto salvo com sucesso!');
+}
+function deleteCurrentProduct(){
+ if(!editingProductId)return;const p=state.products.find(x=>String(x.id)===editingProductId);if(!p)return;
+ if(!confirm(`Deseja excluir ${p.name}?`))return;
+ state.products=state.products.filter(x=>String(x.id)!==editingProductId);persist();closeProductForm();init();go('products');
+}
+function addCategory(){
+ const name=prompt('Nome da nova categoria:');if(name===null)return;const clean=name.trim();if(!clean)return;
+ if(state.categories.some(c=>c.toLowerCase()===clean.toLowerCase())){alert('Essa categoria já existe.');return}
+ state.categories.push(clean);selectedCategory=clean;persist();init();renderProducts();alert('Categoria criada! Agora você pode cadastrar produtos nela.');
+}
+function loadSettings(){
+ const s=state.settings;
+ for(const [id,key] of [['credit','credit'],['debit','debit'],['cardShare','cardShare'],['creditShare','creditShare'],['pixFee','pixFee']])document.getElementById(id).value=(s[key]*100).toFixed(2);
+ document.getElementById('setFixedNow').value=s.fixedNow;document.getElementById('setFixedFuture').value=s.fixedFuture;
+}
+function saveSettings(){
+ const s=state.settings;
+ s.credit=Number(document.getElementById('credit').value)/100;s.debit=Number(document.getElementById('debit').value)/100;s.cardShare=Number(document.getElementById('cardShare').value)/100;s.creditShare=Number(document.getElementById('creditShare').value)/100;s.pixFee=Number(document.getElementById('pixFee').value)/100;s.fixedNow=moneyFieldValue('setFixedNow');s.fixedFuture=moneyFieldValue('setFixedFuture');
+ if([s.credit,s.debit,s.cardShare,s.creditShare,s.pixFee,s.fixedNow,s.fixedFuture].some(v=>!Number.isFinite(v)||v<0)||s.cardShare>1||s.creditShare>1){alert('Confira os valores informados. Percentuais de participação devem ficar entre 0 e 100.');return}
+ persist();init();document.getElementById('settingsFeedback').textContent='Configurações salvas. Taxa média recalculada: '+pct(avgFee());
+}
+function saveMonthly(){
+ const rev=moneyFieldValue('monthlyRevenue'),left=document.getElementById('monthlyLeft').value===''?null:moneyFieldValue('monthlyLeft'),now=moneyFieldValue('fixedNow'),future=moneyFieldValue('fixedFuture');
+ if([rev,now,future].some(v=>!Number.isFinite(v)||v<0)||(left!==null&&(!Number.isFinite(left)||left<0))){alert('Confira os valores do resumo mensal.');return}
+ state.settings.monthlyRevenue=rev;state.settings.fixedNow=now;state.settings.fixedFuture=future;state.monthlyLeft=left;persist();init();
+ document.getElementById('monthlyResult').innerHTML=left===null?'<p class="muted">Informe a sobra total para calcular o resultado.</p>':`<div class="result"><h3>Resultado estimado</h3><div class="resultgrid"><div><small>Após despesas atuais</small><b style="color:${left-now>=0?'#16834a':'#c43b35'}">${money(left-now)}</b></div><div><small>Após despesas futuras</small><b style="color:${left-future>=0?'#16834a':'#c43b35'}">${money(left-future)}</b></div></div></div>`;
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_gbarbosa_precificacao.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importData(ev){
+ const f=ev.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.products)||!Array.isArray(d.categories)||!d.settings)throw 0;state=d;persist();init();alert('Backup importado com sucesso.')}catch(e){alert('Não foi possível importar esse arquivo.')} };reader.readAsText(f);
+}
+init();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
