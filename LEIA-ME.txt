@@ -1,0 +1,24 @@
+GBARBOSA PRECIFICAÇÃO — PACOTE PWA
+
+Este pacote transforma o HTML em um aplicativo web instalável (PWA), que abre em janela própria, sem a barra de endereço do navegador, e pode funcionar offline após a primeira abertura.
+
+IMPORTANTE: para instalar como PWA, os arquivos precisam estar publicados em um endereço HTTPS. Abrir o index.html diretamente como arquivo não ativa a instalação PWA nem o funcionamento do service worker.
+
+ARQUIVOS:
+- index.html: aplicativo GBARBOSA (baseado na versão 6 encontrada nos arquivos)
+- manifest.webmanifest: nome, ícone e modo de abertura independente
+- sw.js: cache dos arquivos para uso offline
+- icons/: ícones do aplicativo
+
+ANTES DE MIGRAR:
+1. Abra a versão antiga do GBARBOSA no celular.
+2. Entre em Ajustes > Backup dos dados > Exportar backup.
+3. Guarde o arquivo backup_gbarbosa_precificacao.json.
+4. Depois de instalar a versão PWA, entre em Ajustes > Backup dos dados > Importar backup.
+
+INSTALAÇÃO NO ANDROID (DEPOIS DE PUBLICAR EM HTTPS):
+1. Abra o endereço HTTPS do aplicativo no Chrome.
+2. Toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.
+3. Confirme a instalação. O GBARBOSA aparecerá com ícone próprio e abrirá em modo independente.
+
+Os dados continuam salvos localmente no aparelho/navegador instalado. Faça backups periódicos.
